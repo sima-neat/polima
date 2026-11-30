@@ -5,7 +5,7 @@
 set -u
 . "$(dirname "$0")/env.sh"
 a=${1:?alpha}; t=${2:?tag}
-"$TORCH_PYTHON" "$HERE/smooth_kv.py" "$R/smooth_$t" "$a" | head -1
+torch_py "$HERE/smooth_kv.py" "$R/smooth_$t" "$a" | head -1
 export SMOOTH_DIR=$R/smooth_$t CAL_DIR=$R/smooth_$t/cal
 ( MIXQ_SMOOTH=1 bash "$HERE/quantize.sh" ${t}vl R0 vl_prep > "$R/${t}vl.q.out" 2>&1 \
     && bash "$HERE/compile.sh" ${t}vl c0 vl_prep > "$R/${t}vl.c0.out" 2>&1 ) &
