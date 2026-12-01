@@ -34,6 +34,11 @@ run in the table. Per request: DiT shards 47.4 ms (32 calls), VL-prep 5.5 ms, K/
 action encoders and decoder 1.5 ms, host work 1.4 ms. One DiT shard simulates at 1.40 M cycles (R7) or 1.57 M
 (R6, shard 0); with INT8 weights 2.13 M / 2.31 M. Each +0.1 M cycles per shard adds 3.2 ms per request.
 
+Reproducibility: rebuilding with these scripts from the same inputs gives byte-identical calibration sets,
+evaluation inputs, SmoothQuant graphs, VL-prep and K/V producer ELFs, and (from the same QAT codes) DiT shard
+ELFs. QAT itself is not bit-reproducible on a GPU; a fresh run of steps 1 to 5 measured 58.84 ms, joint error
+0.0020 (median 0.0018), gripper error 0.0024 (max 0.076) and worst cosine 0.99955 on the same 64 x 4 inputs.
+
 ## Design
 
 The DiT shards are weight-delivery bound: four transformer blocks per MLA call, 32 calls per request.
