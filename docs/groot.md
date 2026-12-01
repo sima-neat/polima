@@ -191,6 +191,15 @@ These are reference-setup measurements. A newly compiled bundle needs its own
 fidelity check and benchmark; model geometry, precision and runtime version
 affect the result. Published model cards describe the exact artifact tested.
 
+### Experimental: INT4 action head
+
+[examples/groot-n17-int4-qat](../examples/groot-n17-int4-qat/README.md) builds
+an N1.7 action head with INT4 DiT weights and quantization-aware training. On a
+Modalix DevKit a full action-head request takes 58.96 ms, against 99.3 ms for
+the INT8-weight, BF16-activation build run by the same runner, with the same
+accuracy against the float model. It is a standalone recipe for one
+checkpoint's graph split; `polima compile` does not use it yet.
+
 ## Troubleshooting
 
 | What you see | What to do |
